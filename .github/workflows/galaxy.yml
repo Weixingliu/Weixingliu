@@ -1,0 +1,52 @@
+name: Refresh repository galaxy
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 4 * * *'
+  push:
+    branches: [main]
+    paths: [galaxy.yml, .github/workflows/galaxy.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-galaxy
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the current profile
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+
+      - name: Check out the original galaxy renderer
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: vinimlo/galaxy-profile
+          ref: ca7706590fe6f3f012b3e63e4ff5d101380f60b2
+          path: galaxy-renderer
+          persist-credentials: false
+
+      - name: Render the public repository galaxy
+        working-directory: galaxy-renderer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cp ../galaxy.yml config.yml
+          python3 -m venv "$RUNNER_TEMP/galaxy-python"
+          "$RUNNER_TEMP/galaxy-python/bin/pip" install --disable-pip-version-check -r requirements.txt
+          "$RUNNER_TEMP/galaxy-python/bin/python" -m generator.main
+          cp assets/generated/galaxy-header*.svg ../assets/galaxy/
+
+      - name: Publish changed images
+        run: |
+          git add -- assets/galaxy/galaxy-header*.svg
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the public repository galaxy'
+            git push origin HEAD:main
+          fi
