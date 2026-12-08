@@ -1,0 +1,13 @@
+username: Weixingliu
+profile:
+  name: Weixingliu
+  tagline: 卫星不是Satellite
+galaxy_arms:
+  - name: Web
+    items: [HTML, CSS, JavaScript, TypeScript]
+  - name: Tools
+    items: [Python, Swift, Go, Rust, Shell]
+theme:
+  dark: deep-sky
+  light: deep-sky
+motion: true
