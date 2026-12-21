@@ -25,20 +25,16 @@ social:
   email: "weixing9967@gmail.com"
   wechat: "卫星不是Satellite"                # 微信公众号
 
-# 星系旋臂：三个核心方向。每个方向画成星系的一条旋臂，
-# color 决定该旋臂粒子的颜色，可写配色名（synapse_cyan 青 /
-# dendrite_violet 紫 / axon_amber 琥珀）或十六进制色值。
+# 星系旋臂：三个核心方向。粒子用调色板自己的混色，和上游一样：
+# 浅色模式以近黑为主，不把整条旋臂涂成单一的青 / 紫 / 琥珀。
 # 仓库归入哪个方向：先看 projects[].arm / repos 显式指定，
 # 否则按仓库代码里 items 的占比自动归类（占比 15% 以上）。
 galaxy_arms:
   - name: "AI Product & Eval"
-    color: "dendrite_violet"          # 紫色
     items: ["Agent", "Eval", "Prompt", "PRD"]
   - name: "Design & Taste"
-    color: "synapse_cyan"             # 青色
     items: ["Aesthetics", "Figma", "Visual", "Writing"]
   - name: "AI Workflow"
-    color: "axon_amber"               # 琥珀色
     items: ["Dify", "MCP", "Claude", "Codex"]
 
 # 精选项目：出现在「精选项目星图」并标注在星系里。
