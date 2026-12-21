@@ -7,4 +7,4 @@
   </picture>
 </p>
 
-<p align="center"><a href="https://github.com/Weixingliu?tab=repositories">浏览公开仓库</a> · <a href="https://github.com/vinimlo/galaxy-profile">星系主题</a></p>
+<p align="center"><a href="https://weixingliu.github.io/">访问我的个人网站</a> · <a href="https://github.com/Weixingliu?tab=repositories">浏览公开仓库</a> · <a href="https://github.com/vinimlo/galaxy-profile">星系主题</a></p>
