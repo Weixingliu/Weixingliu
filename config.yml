@@ -1,0 +1,78 @@
+# Galaxy Profile — Weixingliu 个人主页配置
+# 所有个人信息集中在这里。修改后推送到 GitHub，
+# .github/workflows/generate-profile.yml 会自动重新生成 SVG 并提交。
+#
+# 本地预览：python -m generator.main
+# 交互向导：python -m generator.main init
+
+# GitHub 用户名（必填）
+username: Weixingliu
+
+# 个人资料。name / tagline / philosophy 会画进星系头图；
+# company / location / bio 不出图，留作自己备查。
+profile:
+  name: "卫星不是Satellite"
+  tagline: "从设计走向 AI 的产品人"
+  company: ""
+  location: "China"
+  bio: "AI Product Manager"
+  philosophy: "以审美为尺，用人的感受去校准 AI；在探索技术边界的过程里，重新发现自己。"
+
+# 联系方式与社交账号（不出图；README.md 的徽章区使用）
+social:
+  website: "https://weixingliu.github.io/"   # 个人 HTML 网站
+  website_title: "weixing"                   # 网站展示标题
+  email: "weixing9967@gmail.com"
+  wechat: "卫星不是Satellite"                # 微信公众号
+
+# 星系旋臂：三个核心方向。每个方向画成星系的一条旋臂，
+# color 决定该旋臂粒子的颜色，可写配色名（synapse_cyan 青 /
+# dendrite_violet 紫 / axon_amber 琥珀）或十六进制色值。
+# 仓库归入哪个方向：先看 projects[].arm / repos 显式指定，
+# 否则按仓库代码里 items 的占比自动归类（占比 15% 以上）。
+galaxy_arms:
+  - name: "AI Product & Eval"
+    color: "dendrite_violet"          # 紫色
+    items: ["Agent", "Eval", "Prompt", "PRD"]
+  - name: "Design & Taste"
+    color: "synapse_cyan"             # 青色
+    items: ["Aesthetics", "Figma", "Visual", "Writing"]
+  - name: "AI Workflow"
+    color: "axon_amber"               # 琥珀色
+    items: ["Dify", "MCP", "Claude", "Codex"]
+
+# 精选项目：出现在「精选项目星图」并标注在星系里。
+# repo 为 "owner/repo"；arm 为所属旋臂下标（从 0 开始）。
+# 若仓库暂未创建或为私有，自动回退使用这里的 description，
+# 并标注 "coming soon"，工作流不会因此报错。
+projects:
+  - repo: "Weixingliu/GrayBox-Eval"
+    arm: 0
+    description: "灰盒：通用 Agent 过程评测集，打开黑盒一半，每步都有答案。"
+  - repo: "Weixingliu/weixingliu.github.io"
+    arm: 1
+    description: "个人 AI 产品经理作品集与视觉实验主页。"
+
+# 主题：GitHub 深色 / 浅色各一套。
+# 写下的颜色总是生效（本 fork 的约定，见 README.dev.md）。
+theme:
+  dark: "deep-sky"
+  light: "deep-sky"
+  void: "#080c14"          # 深色模式背景：深空蓝黑
+  void_light: "#ffffff"    # 浅色模式背景：纯白极简
+  synapse_cyan: "#00d4ff"  # 青：活跃星星 / 尘埃第一色
+  dendrite_violet: "#a78bfa" # 紫：尘埃第二色
+  axon_amber: "#ffb020"    # 琥珀：休眠星星 / 尘埃第三色
+
+# 动效：false 则输出静止图片（系统开启「减少动态效果」的访客始终看到静图）
+motion: true
+
+# 统计指标：commits 是贡献曲线自身的总数标题；
+# 其余按顺序取最多三个数字展示。
+stats:
+  metrics: ["commits", "repos", "stars"]
+
+# 语言分布：排除 Shell 和 Makefile（保留 HTML、CSS），最多显示 5 种
+languages:
+  exclude: ["Shell", "Makefile"]
+  max_display: 5
