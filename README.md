@@ -68,5 +68,7 @@
   <a href="mailto:weixing9967@gmail.com">
     <img src="https://img.shields.io/badge/Email-weixing9967%40gmail.com-080c14?style=for-the-badge&logo=gmail&logoColor=a78bfa" alt="邮箱 weixing9967@gmail.com"/>
   </a>
-  <img src="https://img.shields.io/badge/微信公众号-卫星不是Satellite-080c14?style=for-the-badge&logo=wechat&logoColor=ffb020" alt="微信公众号：卫星不是Satellite"/>
+  <a href="assets/wechat-qr.png">
+    <img src="https://img.shields.io/badge/微信公众号-卫星不是Satellite-080c14?style=for-the-badge&logo=wechat&logoColor=ffb020" alt="微信公众号：卫星不是Satellite"/>
+  </a>
 </div>
