@@ -387,6 +387,25 @@ BYTE_BUDGET = 110_000             # the file's ceiling (spec, section 5)
 THINNING = (1.0, 0.75, 0.55, 0.4, 0.25)   # share of the dust kept, tried in order until the file fits
 
 
+def _philosophy_lines(text: str, width: float) -> list:
+    """The quote, broken after a full stop when both lines fit.
+
+    A space before a Latin word is the only break `wrap` can see, so
+    "校准 AI；在探索…" was leaving "AI；" at the start of the next line.
+    The semicolon belongs to the clause above it.
+    """
+    text = text.strip()
+    for mark in ("；", "。"):
+        at = text.find(mark)
+        if at <= 0 or at >= len(text) - 1:
+            continue
+        first, second = text[:at + 1].strip(), text[at + 1:].strip()
+        if (first and second and measure(first, 14.5, "italic") <= width
+                and measure(second, 14.5, "italic") <= width):
+            return [first, second]
+    return wrap(text, 14.5, "italic", width, balance=True)
+
+
 def _identity(profile: dict, theme, geo: Geometry, ts: Typesetter) -> tuple:
     """(markup, boxes) of the name, the tagline and (on desktop) the philosophy line.
 
@@ -408,8 +427,7 @@ def _identity(profile: dict, theme, geo: Geometry, ts: Typesetter) -> tuple:
     lines.append((left + (0 if mobile else 1), y + (26 if mobile else 32),
                   (wrap(tagline, tag_size, "italic", room, max_lines=1) or [""])[0], tag_size, theme.mute, "italic"))
     if not mobile:
-        for index, line in enumerate(wrap(str(profile.get("philosophy") or ""), 14.5, "italic", min(room, 320),
-                                          balance=True)):
+        for index, line in enumerate(_philosophy_lines(str(profile.get("philosophy") or ""), min(room, 320))):
             lines.append((left + 1, y + 78 + index * 19, line, 14.5, theme.mute, "italic"))
     lines = [line for line in lines if line[2]]
     boxes = [(x, base - text_size * 0.85, measure(text, text_size, style), text_size * 1.15)

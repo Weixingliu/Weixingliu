@@ -506,6 +506,13 @@ def test_mobile_shows_name_and_tagline_only():
     assert "NyxOrion" in names and not any(t.startswith("“The") or t.startswith('"The') for t in names)
 
 
+def test_philosophy_keeps_a_latin_word_with_the_clause_it_closes():
+    profile = dict(PROFILE, philosophy="以审美为尺，用人的感受去校准 AI；在探索技术边界的过程里，重新发现自己。")
+    # Chinese is outside the font atlas, so the quote is fallback <text>, spaces included.
+    shown = re.findall(r"<text[^>]*>([^<]*)</text>", plate(profile=profile))
+    assert shown == ["以审美为尺，用人的感受去校准 AI；", "在探索技术边界的过程里，重新发现自己。"]
+
+
 def test_missing_tagline_and_philosophy_leave_no_empty_lines():
     svg = plate(profile={"name": "Nyx Orion", "tagline": "", "philosophy": ""})
     assert "<g transform" in svg and 'scale(.02)" fill' not in svg
