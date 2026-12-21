@@ -34,6 +34,7 @@ galaxy_arms:
     items: ["Agent", "Eval", "Prompt", "PRD"]
   - name: "Design & Taste"
     items: ["Aesthetics", "Figma", "Visual", "Writing"]
+    repos: ["weixingliu.github.io"]
   - name: "AI Workflow"
     items: ["Dify", "MCP", "Claude", "Codex"]
 
@@ -45,9 +46,6 @@ projects:
   - repo: "Weixingliu/GrayBox-Eval"
     arm: 0
     description: "灰盒：通用 Agent 过程评测集，打开黑盒一半，每步都有答案。"
-  - repo: "Weixingliu/weixingliu.github.io"
-    arm: 1
-    description: "个人 AI 产品经理作品集与视觉实验主页。"
 
 # 主题：GitHub 深色 / 浅色各一套。
 # 写下的颜色总是生效（本 fork 的约定，见 README.dev.md）。

@@ -57,16 +57,6 @@
 
 以审美为尺，用人的感受去校准 AI；在探索技术边界的过程里，重新发现自己。
 
-<br/>
-
-<p align="center">
-  <a href="https://weixingliu.github.io/">
-    <img src="https://img.shields.io/badge/weixing-个人网站-080c14?style=for-the-badge&logo=githubpages&logoColor=00d4ff" alt="weixing 个人网站"/>
-  </a>
-</p>
-
-<p align="center">🔗 <a href="https://weixingliu.github.io/">访问我的个人网站</a>，查看完整的 AI 产品案例与思考</p>
-
 </details>
 
 <br/>
