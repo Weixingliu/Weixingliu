@@ -93,6 +93,24 @@ def _ellipsize(line: str, size: float, style: str, max_width: float) -> str:
     return line + ELLIPSIS
 
 
+_CLAUSE_END = "，；。！？"
+
+
+def _at_clause(text: str, size: float, style: str, max_width: float) -> list:
+    """Two lines split after the first fullwidth stop that leaves both sides fitting.
+
+    Used when the whole text is too wide. A space inside a phrase such as
+    "通用 Agent 过程评测集" is not the break; the comma after that phrase is.
+    """
+    for index, ch in enumerate(text):
+        if ch not in _CLAUSE_END:
+            continue
+        first, second = text[:index + 1].strip(), text[index + 1:].strip()
+        if first and second and measure(first, size, style) <= max_width and measure(second, size, style) <= max_width:
+            return [first, second]
+    return []
+
+
 def _balanced(words: list, size: float, style: str, max_width: float) -> list:
     """The two-line break that leaves the lines closest in width, preferring to break after punctuation."""
     best = None
@@ -116,9 +134,14 @@ def wrap(text: str, size: float, style: str, max_width: float, max_lines: int = 
     as many of its letters as fit. balance=True evens out a two-line result
     instead of leaving a lone word on the second line.
     """
-    words = clean(text).split()
+    text = clean(text)
+    words = text.split()
     if not words:
         return []
+    if max_lines >= 2 and measure(text, size, style) > max_width:
+        broken = _at_clause(text, size, style, max_width)
+        if broken:
+            return broken
 
     def pieces(word: str) -> list[str]:
         """A word wider than the line is broken by characters (text without spaces, long names)."""

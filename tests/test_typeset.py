@@ -282,6 +282,17 @@ def test_control_characters_do_not_count_as_width():
 PHRASE = "Solving one problem at a time, with code and creativity."
 
 
+def test_a_latin_word_stays_inside_the_chinese_phrase_and_the_line_breaks_at_the_comma():
+    text = "灰盒：通用 Agent 过程评测集，打开黑盒一半，每步都有答案。"
+    expected = ["灰盒：通用 Agent 过程评测集，", "打开黑盒一半，每步都有答案。"]
+    assert wrap(text, 14.5, "italic", 357) == expected  # desktop featured column
+    assert wrap(text, 14.5, "italic", 298) == expected  # mobile featured column
+
+
+def test_a_fullwidth_comma_inside_one_word_does_not_grow_a_space():
+    assert wrap("你好，世界", 14.5, "italic", 320) == ["你好，世界"]
+
+
 def test_balanced_wrap_breaks_at_the_comma_instead_of_leaving_one_word_behind():
     assert wrap(PHRASE, 14.5, "italic", 320) == ["Solving one problem at a time, with code and", "creativity."]
     assert wrap(PHRASE, 14.5, "italic", 320, balance=True) == ["Solving one problem at a time,",
